@@ -1,0 +1,117 @@
+{
+  "success": true,
+  "timestamp": "2026-02-09T10:56:26.294830",
+  "policy": {
+    "policy_id": "P01",
+    "policy_name": "Emergency Reserve",
+    "min_reserve_ml": 300,
+    "max_agriculture_share_pct": 40,
+    "hospital_min_guarantee_ml": 100,
+    "peak_hour_reduction_pct": 20,
+    "night_bonus_supply_pct": 10
+  },
+  "decisions": [
+    {
+      "zone_id": "Z01",
+      "sector": "domestic",
+      "requested_ml": 220,
+      "allocated_ml": 220,
+      "reduction_ml": 0,
+      "reduction_pct": 0.0,
+      "source": "RES01 (surface)",
+      "priority_level": "4",
+      "is_critical_zone": false,
+      "explanations": [
+        "Sector 'domestic' has priority level 4 (zone priority: 4)",
+        "Sector 'domestic' prefers sources: surface, groundwater",
+        "\u26a0\ufe0f  No quality-compatible sources found. Using best available.",
+        "Selected 'Lake Alpha' (surface, potable quality, 920.0 ML available)"
+      ],
+      "flags": [],
+      "timestamp": "2026-01-01 08:00"
+    },
+    {
+      "zone_id": "Z02",
+      "sector": "agriculture",
+      "requested_ml": 520,
+      "allocated_ml": 520,
+      "reduction_ml": 0,
+      "reduction_pct": 0.0,
+      "source": "RES01 (surface)",
+      "priority_level": "3",
+      "is_critical_zone": false,
+      "explanations": [
+        "Sector 'agriculture' has priority level 3 (zone priority: 3)",
+        "Sector 'agriculture' prefers sources: surface, groundwater",
+        "\u26a0\ufe0f  No quality-compatible sources found. Using best available.",
+        "Selected 'Lake Alpha' (surface, potable quality, 920.0 ML available)"
+      ],
+      "flags": [],
+      "timestamp": "2026-01-01 08:00"
+    },
+    {
+      "zone_id": "Z03",
+      "sector": "industry",
+      "requested_ml": 310,
+      "allocated_ml": 310,
+      "reduction_ml": 0,
+      "reduction_pct": 0.0,
+      "source": "RES02 (groundwater)",
+      "priority_level": "2",
+      "is_critical_zone": false,
+      "explanations": [
+        "Sector 'industry' has priority level 2 (zone priority: 2)",
+        "Sector 'industry' prefers sources: groundwater, surface",
+        "\u26a0\ufe0f  No quality-compatible sources found. Using best available.",
+        "Selected 'Lake Beta' (groundwater, non-potable quality, 480.0 ML available)"
+      ],
+      "flags": [],
+      "timestamp": "2026-01-01 08:00"
+    },
+    {
+      "zone_id": "Z04",
+      "sector": "hospital",
+      "requested_ml": 120,
+      "allocated_ml": 120,
+      "reduction_ml": 0,
+      "reduction_pct": 0.0,
+      "source": "RES01 (surface)",
+      "priority_level": "5",
+      "is_critical_zone": true,
+      "explanations": [
+        "Sector 'hospital' has priority level 5 (zone priority: 5)",
+        "\u2713 ZERO-CUT PROTECTION: Zone Z04 (hospital) is protected from any reduction",
+        "Sector 'hospital' prefers sources: surface",
+        "\u26a0\ufe0f  No quality-compatible sources found. Using best available.",
+        "Selected 'Lake Alpha' (surface, potable quality, 920.0 ML available)"
+      ],
+      "flags": [
+        "ZERO_CUT_PROTECTED"
+      ],
+      "timestamp": "2026-01-01 08:00"
+    }
+  ],
+  "anomalies": [
+    {
+      "zone_id": "Z03",
+      "sector": "industry",
+      "current_demand": 310,
+      "historical_avg": 150,
+      "deviation_pct": 106.66666666666667,
+      "anomaly_type": "EXCESSIVE_DEMAND",
+      "severity": "HIGH",
+      "explanation": "Current demand (310.0 ML) is 106.7% above historical average (150.0 ML). Possible causes: leakage, illegal tapping, or infrastructure failure.",
+      "timestamp": "2026-01-01 08:00"
+    }
+  ],
+  "compliance_status": true,
+  "violations": [],
+  "report": "================================================================================\nWATER RESOURCE MANAGEMENT BOT - ALLOCATION REPORT\n================================================================================\nReport Generated: 2026-02-09 10:56:26\nTotal Allocation Decisions: 4\n\nSUMMARY STATISTICS\n--------------------------------------------------------------------------------\nTotal Water Requested:      1170.0 ML\nTotal Water Allocated:      1170.0 ML\nTotal Reduction:               0.0 ML (0.0%)\n\nALLOCATION BY SECTOR\n--------------------------------------------------------------------------------\nAGRICULTURE     Zones: 1   Requested:    520.0 ML  Allocated:    520.0 ML  (100.0%)\nDOMESTIC        Zones: 1   Requested:    220.0 ML  Allocated:    220.0 ML  (100.0%)\nHOSPITAL        Zones: 1   Requested:    120.0 ML  Allocated:    120.0 ML  (100.0%)\nINDUSTRY        Zones: 1   Requested:    310.0 ML  Allocated:    310.0 ML  (100.0%)\n\n\u26a0\ufe0f  DEMAND ANOMALY ALERTS\n--------------------------------------------------------------------------------\nZone: Z03 | Sector: industry | Severity: HIGH\n  Current demand (310.0 ML) is 106.7% above historical average (150.0 ML). Possible causes: leakage, illegal tapping, or infrastructure failure.\n\nCOMPLIANCE STATUS\n--------------------------------------------------------------------------------\n\u2713 ALL ALLOCATIONS COMPLY WITH GOVERNANCE RULES\n\nDETAILED ALLOCATION DECISIONS\n================================================================================\n\nDECISION #1\n--------------------------------------------------------------------------------\nZone:           Z01\nSector:         domestic\nPriority Level: 4/5\nCritical Zone:  NO\nTimestamp:      2026-01-01 08:00\n\nRequested:           220.0 ML\nAllocated:           220.0 ML\nReduction:             0.0 ML (0.0%)\nWater Source:   RES01 (surface)\n\nEXPLANATION:\n  1. Sector 'domestic' has priority level 4 (zone priority: 4)\n  2. Sector 'domestic' prefers sources: surface, groundwater\n  3. \u26a0\ufe0f  No quality-compatible sources found. Using best available.\n  4. Selected 'Lake Alpha' (surface, potable quality, 920.0 ML available)\n\n\nDECISION #2\n--------------------------------------------------------------------------------\nZone:           Z02\nSector:         agriculture\nPriority Level: 3/5\nCritical Zone:  NO\nTimestamp:      2026-01-01 08:00\n\nRequested:           520.0 ML\nAllocated:           520.0 ML\nReduction:             0.0 ML (0.0%)\nWater Source:   RES01 (surface)\n\nEXPLANATION:\n  1. Sector 'agriculture' has priority level 3 (zone priority: 3)\n  2. Sector 'agriculture' prefers sources: surface, groundwater\n  3. \u26a0\ufe0f  No quality-compatible sources found. Using best available.\n  4. Selected 'Lake Alpha' (surface, potable quality, 920.0 ML available)\n\n\nDECISION #3\n--------------------------------------------------------------------------------\nZone:           Z03\nSector:         industry\nPriority Level: 2/5\nCritical Zone:  NO\nTimestamp:      2026-01-01 08:00\n\nRequested:           310.0 ML\nAllocated:           310.0 ML\nReduction:             0.0 ML (0.0%)\nWater Source:   RES02 (groundwater)\n\nEXPLANATION:\n  1. Sector 'industry' has priority level 2 (zone priority: 2)\n  2. Sector 'industry' prefers sources: groundwater, surface\n  3. \u26a0\ufe0f  No quality-compatible sources found. Using best available.\n  4. Selected 'Lake Beta' (groundwater, non-potable quality, 480.0 ML available)\n\n\nDECISION #4\n--------------------------------------------------------------------------------\nZone:           Z04\nSector:         hospital\nPriority Level: 5/5\nCritical Zone:  YES\nTimestamp:      2026-01-01 08:00\n\nRequested:           120.0 ML\nAllocated:           120.0 ML\nReduction:             0.0 ML (0.0%)\nWater Source:   RES01 (surface)\n\nFlags: ZERO_CUT_PROTECTED\n\nEXPLANATION:\n  1. Sector 'hospital' has priority level 5 (zone priority: 5)\n  2. \u2713 ZERO-CUT PROTECTION: Zone Z04 (hospital) is protected from any reduction\n  3. Sector 'hospital' prefers sources: surface\n  4. \u26a0\ufe0f  No quality-compatible sources found. Using best available.\n  5. Selected 'Lake Alpha' (surface, potable quality, 920.0 ML available)\n\n================================================================================\nEND OF REPORT\n================================================================================",
+  "statistics": {
+    "total_requests": 4,
+    "total_requested_ml": 1170,
+    "total_allocated_ml": 1170,
+    "total_reduced_ml": 0,
+    "anomalies_detected": 1
+  }
+}

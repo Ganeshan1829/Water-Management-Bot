@@ -1,0 +1,172 @@
+
+================================================================================
+WATER RESOURCE MANAGEMENT BOT
+================================================================================
+A rule-based decision-support system for fair water allocation
+Version 1.0 | Software-Only System | No Physical Control
+================================================================================
+
+✓ All modules initialized successfully
+
+
+================================================================================
+STARTING ALLOCATION CYCLE
+================================================================================
+[DataLoader] Loading simulated datasets...
+  ✓ Demand data: 24 records
+  ✓ Reservoir data: 24 records
+  ✓ Rainfall data: 20 records
+  ✓ Zones data: 20 records
+  ✓ Policies data: 20 records
+[PolicyEngine] Active policy: Emergency Reserve
+
+Processing 4 demand requests
+Using 4 reservoir sources
+
+--------------------------------------------------------------------------------
+[AnomalyDetector] ⚠️  Detected 1 demand anomalies
+--------------------------------------------------------------------------------
+
+[AllocationEngine] Starting allocation calculation...
+  Peak hour: True
+  Total demand: 1170.0 ML
+  Total available: 2760.0 ML
+  Minimum reserve: 300.0 ML
+  Allocatable water: 2460.0 ML
+[AllocationEngine] ✓ Completed 4 allocation decisions
+
+[ComplianceChecker] Validating allocation decisions...
+[ComplianceChecker] ✓ All decisions comply with governance rules
+[StateManager] Recorded 4 allocations. Total history: 4
+
+--------------------------------------------------------------------------------
+[ExplanationGenerator] Generating human-readable report...
+
+================================================================================
+ALLOCATION CYCLE COMPLETE
+================================================================================
+
+
+================================================================================
+WATER RESOURCE MANAGEMENT BOT - ALLOCATION REPORT
+================================================================================
+Report Generated: 2026-02-09 04:54:14
+Total Allocation Decisions: 4
+
+SUMMARY STATISTICS
+--------------------------------------------------------------------------------
+Total Water Requested:      1170.0 ML
+Total Water Allocated:      1170.0 ML
+Total Reduction:               0.0 ML (0.0%)
+
+ALLOCATION BY SECTOR
+--------------------------------------------------------------------------------
+AGRICULTURE     Zones: 1   Requested:    520.0 ML  Allocated:    520.0 ML  (100.0%)
+DOMESTIC        Zones: 1   Requested:    220.0 ML  Allocated:    220.0 ML  (100.0%)
+HOSPITAL        Zones: 1   Requested:    120.0 ML  Allocated:    120.0 ML  (100.0%)
+INDUSTRY        Zones: 1   Requested:    310.0 ML  Allocated:    310.0 ML  (100.0%)
+
+⚠️  DEMAND ANOMALY ALERTS
+--------------------------------------------------------------------------------
+Zone: Z03 | Sector: industry | Severity: HIGH
+  Current demand (310.0 ML) is 106.7% above historical average (150.0 ML). Possible causes: leakage, illegal tapping, or infrastructure failure.
+
+COMPLIANCE STATUS
+--------------------------------------------------------------------------------
+✓ ALL ALLOCATIONS COMPLY WITH GOVERNANCE RULES
+
+DETAILED ALLOCATION DECISIONS
+================================================================================
+
+DECISION #1
+--------------------------------------------------------------------------------
+Zone:           Z01
+Sector:         domestic
+Priority Level: 4/5
+Critical Zone:  NO
+Timestamp:      2026-01-01 08:00
+
+Requested:           220.0 ML
+Allocated:           220.0 ML
+Reduction:             0.0 ML (0.0%)
+Water Source:   RES01 (surface)
+
+EXPLANATION:
+  1. Sector 'domestic' has priority level 4 (zone priority: 4)
+  2. Sector 'domestic' prefers sources: surface, groundwater
+  3. ⚠️  No quality-compatible sources found. Using best available.
+  4. Selected 'Lake Alpha' (surface, potable quality, 920.0 ML available)
+
+
+DECISION #2
+--------------------------------------------------------------------------------
+Zone:           Z02
+Sector:         agriculture
+Priority Level: 3/5
+Critical Zone:  NO
+Timestamp:      2026-01-01 08:00
+
+Requested:           520.0 ML
+Allocated:           520.0 ML
+Reduction:             0.0 ML (0.0%)
+Water Source:   RES01 (surface)
+
+EXPLANATION:
+  1. Sector 'agriculture' has priority level 3 (zone priority: 3)
+  2. Sector 'agriculture' prefers sources: surface, groundwater
+  3. ⚠️  No quality-compatible sources found. Using best available.
+  4. Selected 'Lake Alpha' (surface, potable quality, 920.0 ML available)
+
+
+DECISION #3
+--------------------------------------------------------------------------------
+Zone:           Z03
+Sector:         industry
+Priority Level: 2/5
+Critical Zone:  NO
+Timestamp:      2026-01-01 08:00
+
+Requested:           310.0 ML
+Allocated:           310.0 ML
+Reduction:             0.0 ML (0.0%)
+Water Source:   RES02 (groundwater)
+
+EXPLANATION:
+  1. Sector 'industry' has priority level 2 (zone priority: 2)
+  2. Sector 'industry' prefers sources: groundwater, surface
+  3. ⚠️  No quality-compatible sources found. Using best available.
+  4. Selected 'Lake Beta' (groundwater, non-potable quality, 480.0 ML available)
+
+
+DECISION #4
+--------------------------------------------------------------------------------
+Zone:           Z04
+Sector:         hospital
+Priority Level: 5/5
+Critical Zone:  YES
+Timestamp:      2026-01-01 08:00
+
+Requested:           120.0 ML
+Allocated:           120.0 ML
+Reduction:             0.0 ML (0.0%)
+Water Source:   RES01 (surface)
+
+Flags: ZERO_CUT_PROTECTED
+
+EXPLANATION:
+  1. Sector 'hospital' has priority level 5 (zone priority: 5)
+  2. ✓ ZERO-CUT PROTECTION: Zone Z04 (hospital) is protected from any reduction
+  3. Sector 'hospital' prefers sources: surface
+  4. ⚠️  No quality-compatible sources found. Using best available.
+  5. Selected 'Lake Alpha' (surface, potable quality, 920.0 ML available)
+
+================================================================================
+END OF REPORT
+================================================================================
+
+✓ Detailed results saved to: /home/claude/allocation_results.json
+[StateManager] State saved to /home/claude/allocation_state.json
+
+================================================================================
+WATER RESOURCE MANAGEMENT BOT - EXECUTION COMPLETE
+================================================================================
